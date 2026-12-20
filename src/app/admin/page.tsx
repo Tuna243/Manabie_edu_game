@@ -9,6 +9,7 @@ import {
   Database,
   Gamepad2,
   Inbox,
+  Palette,
   Play,
   UploadCloud,
 } from "lucide-react";
@@ -221,6 +222,13 @@ export default function AdminDashboardPage() {
             >
               <UploadCloud className="h-5 w-5" />
               Thêm / Upload game mới
+            </Link>
+            <Link
+              href="/admin/appearance"
+              className="flex items-center gap-3 rounded-2xl bg-amber-50 p-3.5 text-sm font-bold text-amber-800 hover:bg-amber-100 transition"
+            >
+              <Palette className="h-5 w-5 text-amber-600" />
+              Đổi giao diện mùa lễ hội
             </Link>
             <Link
               href="/admin/games"

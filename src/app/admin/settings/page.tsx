@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Copy, Database, ExternalLink, RefreshCw, RotateCcw, XCircle } from "lucide-react";
+import { CheckCircle2, Copy, Database, ExternalLink, Palette, RefreshCw, RotateCcw, XCircle } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { checkSupabaseSchemaStatus, resetLocalDemoData } from "@/lib/games-repository";
 import { SUPABASE_URL } from "@/lib/supabase";
@@ -73,14 +74,23 @@ export default function AdminSettingsPage() {
           </p>
         </div>
 
-        <button
-          onClick={checkAll}
-          disabled={checking}
-          className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-manabie-ink hover:border-manabie-blue transition"
-        >
-          <RefreshCw className={`h-4 w-4 ${checking ? "animate-spin" : ""}`} />
-          Kiểm tra lại
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/admin/appearance"
+            className="inline-flex items-center gap-2 rounded-2xl bg-manabie-blue-soft px-4 py-2.5 text-xs font-bold text-manabie-blue hover:bg-indigo-100 transition"
+          >
+            <Palette className="h-4 w-4" />
+            Giao diện lễ hội
+          </Link>
+          <button
+            onClick={checkAll}
+            disabled={checking}
+            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-manabie-ink hover:border-manabie-blue transition"
+          >
+            <RefreshCw className={`h-4 w-4 ${checking ? "animate-spin" : ""}`} />
+            Kiểm tra lại
+          </button>
+        </div>
       </div>
 
       {/* Status Card */}

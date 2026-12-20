@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { GameCard } from "@/components/games/GameCard";
 import { GamePlayerModal } from "@/components/games/GamePlayerModal";
+import { SeasonalBanner } from "@/components/theme/SeasonalBanner";
 import { fetchGames, recordGamePlay, DataSourceMode } from "@/lib/games-repository";
 import { EduGame, GameCategory } from "@/types/game";
 import { cn, formatNumber } from "@/lib/utils";
@@ -119,6 +120,9 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex-1">
+        {/* ── Seasonal Festival Banner ──────────────────────────────────────── */}
+        <SeasonalBanner />
+
         {/* ── Hero Banner ───────────────────────────────────────────────────── */}
         <section className="relative overflow-hidden border-b border-slate-200/60 bg-grid-subtle">
           <div className="container mx-auto py-10 md:py-14">

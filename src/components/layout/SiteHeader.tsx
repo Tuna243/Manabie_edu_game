@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Gamepad2, LayoutDashboard, Menu, UploadCloud, X, ShieldCheck } from "lucide-react";
+import { ExternalLink, Gamepad2, LayoutDashboard, Menu, UploadCloud, X, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
+import { useHubTheme } from "@/contexts/ThemeContext";
 
 const NAV_ITEMS = [
   { href: "/", label: "Kho Game", icon: Gamepad2 },
@@ -17,18 +18,29 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isAdmin } = useAuth();
+  const { theme, config } = useHubTheme();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b backdrop-blur-xl transition-colors",
+        theme.headerTintClass
+      )}
+    >
       <div className="container mx-auto flex h-16 items-center justify-between gap-4">
         {/* Brand */}
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-manabie-blue-soft border border-manabie-blue-light/40 shadow-sm transition-transform group-hover:scale-105">
+          <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-manabie-blue-soft border border-manabie-blue-light/40 shadow-sm transition-transform group-hover:scale-105">
             <img
               src="/brand/manabie-app.svg"
               alt="Manabie"
               className="h-7 w-7 object-contain"
             />
+            {theme.id !== "default" && (
+              <span className="absolute -right-1.5 -top-1.5 text-xs drop-shadow">
+                {theme.emoji}
+              </span>
+            )}
           </div>
           <div className="leading-tight">
             <div className="flex items-center gap-1.5">
@@ -70,6 +82,17 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          {config.virtual_gallery_url && (
+            <a
+              href={config.virtual_gallery_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold text-manabie-mint-dark hover:bg-white/80 transition-all"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              {config.virtual_gallery_label || "Triển lãm số AI"}
+            </a>
+          )}
         </nav>
 
         {/* Desktop CTA */}
@@ -124,6 +147,18 @@ export function SiteHeader() {
                 </Link>
               );
             })}
+            {config.virtual_gallery_url && (
+              <a
+                href={config.virtual_gallery_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-bold text-manabie-mint-dark hover:bg-slate-50"
+              >
+                <ExternalLink className="h-4 w-4" />
+                {config.virtual_gallery_label || "Triển lãm số AI"}
+              </a>
+            )}
             <Link
               href="/admin/upload"
               onClick={() => setMobileOpen(false)}

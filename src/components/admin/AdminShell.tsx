@@ -12,6 +12,7 @@ import {
   Loader2,
   Lock,
   LogOut,
+  Palette,
   ShieldCheck,
   UploadCloud,
 } from "lucide-react";
@@ -24,6 +25,7 @@ const ADMIN_NAV = [
   { href: "/admin/games", label: "Quản lý game", icon: Gamepad2, exact: false },
   { href: "/admin/upload", label: "Upload game mới", icon: UploadCloud, exact: false },
   { href: "/admin/submissions", label: "Duyệt đề xuất", icon: Inbox, exact: false },
+  { href: "/admin/appearance", label: "Giao diện lễ hội", icon: Palette, exact: false },
   { href: "/admin/settings", label: "Cơ sở dữ liệu & SQL", icon: Database, exact: false },
 ];
 
