@@ -3,21 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ExternalLink, Gamepad2, LayoutDashboard, Menu, UploadCloud, X, ShieldCheck } from "lucide-react";
+import { ExternalLink, Gamepad2, Menu, UploadCloud, UserCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useAuth } from "@/contexts/AuthContext";
 import { useHubTheme } from "@/contexts/ThemeContext";
 
 const NAV_ITEMS = [
   { href: "/", label: "Kho Game", icon: Gamepad2 },
   { href: "/submit", label: "Gửi Game Mới", icon: UploadCloud },
-  { href: "/admin", label: "Quản Lý", icon: LayoutDashboard },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { isAdmin } = useAuth();
   const { theme, config } = useHubTheme();
 
   return (
@@ -100,18 +97,13 @@ export function SiteHeader() {
           )}
         </nav>
 
-        {/* Desktop CTA */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          {isAdmin && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-manabie-mint-soft px-3 py-1 text-xs font-bold text-manabie-mint-dark border border-manabie-mint/30">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Admin
-            </span>
-          )}
-          <Link href="/admin/upload" className="manabie-btn-primary py-2.5 px-4 text-xs">
-            <UploadCloud className="h-4 w-4" />
-            Upload Game
-          </Link>
+        {/* Right Author Tag (Desktop) */}
+        <div className="hidden md:flex items-center gap-2 shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-manabie-ink shadow-sm">
+            <UserCheck className="h-3.5 w-3.5 text-manabie-blue" />
+            <span className="text-manabie-muted font-medium">Author:</span>
+            <span>Hoàng Tuấn</span>
+          </span>
         </div>
 
         {/* Mobile Toggle */}
@@ -164,14 +156,10 @@ export function SiteHeader() {
                 {config.virtual_gallery_label || "Triển lãm số AI"}
               </a>
             )}
-            <Link
-              href="/admin/upload"
-              onClick={() => setMobileOpen(false)}
-              className="manabie-btn-primary mt-2 w-full"
-            >
-              <UploadCloud className="h-4 w-4" />
-              Upload Game Mới
-            </Link>
+            <div className="mt-2 pt-2 border-t border-slate-100 flex items-center gap-1.5 px-4 py-1 text-xs font-bold text-manabie-muted">
+              <UserCheck className="h-3.5 w-3.5 text-manabie-blue" />
+              Author: <span className="text-manabie-ink">Hoàng Tuấn</span>
+            </div>
           </nav>
         </div>
       )}

@@ -164,6 +164,15 @@ export function SeasonalBanner({
         </motion.div>
       )}
 
+      {/* Top Right Author Pill Badge */}
+      <div className="absolute right-3 top-3 sm:right-5 sm:top-4 z-20">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold text-manabie-ink shadow-md border border-white/60 backdrop-blur-sm">
+          <span>{theme.emoji}</span>
+          <span className="text-manabie-muted font-semibold">Author:</span>
+          <span>Hoàng Tuấn</span>
+        </span>
+      </div>
+
       {/* Main Content Container */}
       <div
         className={`relative z-10 container mx-auto ${

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   Database,
@@ -21,7 +21,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { cn } from "@/lib/utils";
 
 const ADMIN_NAV = [
-  { href: "/admin", label: "Tổng quan", icon: LayoutDashboard, exact: true },
+  { href: "/admin-manabie-hub", label: "Tổng quan", icon: LayoutDashboard, exact: true },
   { href: "/admin/games", label: "Quản lý game", icon: Gamepad2, exact: false },
   { href: "/admin/upload", label: "Upload game mới", icon: UploadCloud, exact: false },
   { href: "/admin/submissions", label: "Duyệt đề xuất", icon: Inbox, exact: false },
@@ -29,12 +29,26 @@ const ADMIN_NAV = [
   { href: "/admin/settings", label: "Cơ sở dữ liệu & SQL", icon: Database, exact: false },
 ];
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+interface AdminShellProps {
+  children: React.ReactNode;
+  allowLoginForm?: boolean;
+}
+
+export function AdminShell({ children, allowLoginForm = false }: AdminShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { isAdmin, isLoading, user, login, logout } = useAuth();
-  const [email, setEmail] = useState("admin@manabie.com");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  const isSecretLoginRoute = allowLoginForm || pathname === "/admin-manabie-hub";
+
+  useEffect(() => {
+    if (!isLoading && !isAdmin && !isSecretLoginRoute) {
+      router.replace("/");
+    }
+  }, [isLoading, isAdmin, isSecretLoginRoute, router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,6 +71,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   if (!isAdmin) {
+    if (!isSecretLoginRoute) {
+      return (
+        <div className="min-h-screen flex items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-manabie-blue" />
+        </div>
+      );
+    }
+
     return (
       <div className="min-h-screen flex flex-col items-center justify-center px-4 py-12">
         <Link
@@ -76,7 +98,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               Quản Trị Kho Game Manabie
             </h1>
             <p className="mt-1.5 text-sm text-manabie-muted">
-              Đăng nhập để quản lý, tải lên trò chơi mới và duyệt đề xuất.
+              Vui lòng nhập tài khoản quản trị để tiếp tục.
             </p>
           </div>
 
@@ -87,7 +109,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                placeholder="Nhập email quản trị"
                 className="manabie-input"
+                autoComplete="username"
                 required
               />
             </div>
@@ -100,6 +124,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Nhập mật khẩu quản trị"
                 className="manabie-input"
+                autoComplete="current-password"
                 required
               />
             </div>
@@ -113,16 +138,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               Đăng nhập quản trị
             </button>
           </form>
-
-          <div className="rounded-2xl bg-manabie-blue-soft/60 p-3.5 text-xs text-manabie-muted leading-relaxed">
-            <p className="font-bold text-manabie-blue">Tài khoản mặc định (có thể đổi qua ENV):</p>
-            <p className="mt-1">
-              Email: <code className="font-bold text-manabie-ink">admin@manabie.com</code>
-            </p>
-            <p>
-              Mật khẩu: <code className="font-bold text-manabie-ink">manabie-admin-2026</code>
-            </p>
-          </div>
         </div>
       </div>
     );
@@ -149,7 +164,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {ADMIN_NAV.map((item) => {
               const Icon = item.icon;
               const active = item.exact
-                ? pathname === item.href
+                ? pathname === item.href || pathname === "/admin"
                 : pathname.startsWith(item.href);
 
               return (
@@ -187,6 +202,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               onClick={() => {
                 logout();
                 toast.info("Đã đăng xuất khỏi trang quản trị");
+                router.push("/");
               }}
               className="flex w-full items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 transition"
             >

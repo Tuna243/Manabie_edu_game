@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
-  Github,
   GraduationCap,
   Hand,
   Layers,
@@ -260,23 +259,12 @@ export default function GameDetailPage() {
                 )}
 
                 <div className="flex gap-2.5">
-                  {game.github_url && (
-                    <a
-                      href={game.github_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-bold text-manabie-ink hover:border-manabie-blue hover:text-manabie-blue transition"
-                    >
-                      <Github className="h-4 w-4" />
-                      Mã nguồn GitHub
-                    </a>
-                  )}
                   <button
                     onClick={handleShare}
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-bold text-manabie-ink hover:border-manabie-blue hover:text-manabie-blue transition"
+                    className="flex-1 inline-flex h-10 items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 text-xs font-bold text-manabie-ink hover:border-manabie-blue hover:text-manabie-blue transition"
                   >
                     <Share2 className="h-4 w-4" />
-                    Chia sẻ
+                    Chia sẻ đường dẫn trò chơi
                   </button>
                 </div>
               </div>

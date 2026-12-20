@@ -2,9 +2,17 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, Lock, Mail, Sparkles } from "lucide-react";
+import { Globe, Mail, MapPin, Phone, Sparkles, UserCheck, Youtube } from "lucide-react";
 import { useHubTheme } from "@/contexts/ThemeContext";
 import { cn } from "@/lib/utils";
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   const { theme, config } = useHubTheme();
@@ -179,12 +187,28 @@ export function SiteFooter() {
                 )}
               >
                 {config.hub_subtitle ||
-                  "Nền tảng quản lý, trình chiếu và chia sẻ các trò chơi giáo dục tương tác & AR của Manabie AI Lab."}
+                  "Nền tảng quản lý, trình chiếu và chia sẻ các trò chơi giáo dục tương tác & AR của Manabie Việt Nam."}
               </p>
+
+              <div
+                className={cn(
+                  "flex flex-col gap-1.5 text-xs font-medium",
+                  isDark ? "text-white/75" : "text-manabie-muted"
+                )}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  Tòa nhà Copac Square, 12 Tôn Đản, Quận 4, TP.HCM
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
+                  Hotline: 09 8414 8418
+                </span>
+              </div>
             </div>
 
             {/* Column 2: Quick Links */}
-            <div className="md:col-span-4 space-y-3">
+            <div className="md:col-span-3 space-y-3">
               <h3
                 className={cn(
                   "text-sm font-extrabold",
@@ -220,46 +244,70 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    href="/admin/appearance"
+                  <a
+                    href="https://www.manabie.vn"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:underline hover:opacity-100 transition"
                   >
-                    Đổi giao diện mùa lễ hội
-                  </Link>
+                    Trang chủ Manabie VN
+                  </a>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Contact */}
-            <div className="md:col-span-3 space-y-3">
+            {/* Column 3: Official Manabie VN Contact */}
+            <div className="md:col-span-4 space-y-3">
               <h3
                 className={cn(
                   "text-sm font-extrabold",
                   isDark ? "text-white" : "text-manabie-ink"
                 )}
               >
-                Liên hệ &amp; Mã nguồn
+                Liên hệ Manabie VN
               </h3>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
-                  href="mailto:hoang-tuan.nguyen@manabie.com"
+                  href="mailto:schoolprograms@manabie.com"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white shadow-md transition hover:scale-110"
                   style={{ backgroundColor: theme.footerAccent }}
-                  aria-label="Email liên hệ"
-                  title="Email liên hệ"
+                  aria-label="Email Manabie VN"
+                  title="schoolprograms@manabie.com"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
                 <a
-                  href="https://github.com/Tuna243/Manabie_edu_game"
+                  href="https://www.manabie.vn"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white shadow-md transition hover:scale-110"
                   style={{ backgroundColor: theme.footerAccent }}
-                  aria-label="GitHub repository"
-                  title="GitHub repository"
+                  aria-label="Website Manabie VN"
+                  title="manabie.vn"
                 >
-                  <Github className="h-4 w-4" />
+                  <Globe className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://www.facebook.com/manabie.vn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white shadow-md transition hover:scale-110"
+                  style={{ backgroundColor: theme.footerAccent }}
+                  aria-label="Facebook Manabie VN"
+                  title="facebook.com/manabie.vn"
+                >
+                  <FacebookIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://www.youtube.com/@ManabieVietnam"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white shadow-md transition hover:scale-110"
+                  style={{ backgroundColor: theme.footerAccent }}
+                  aria-label="YouTube Manabie Vietnam"
+                  title="youtube.com/@ManabieVietnam"
+                >
+                  <Youtube className="h-4 w-4" />
                 </a>
                 <a
                   href={galleryUrl}
@@ -276,6 +324,14 @@ export function SiteFooter() {
                   3D Gallery
                 </a>
               </div>
+              <p
+                className={cn(
+                  "text-xs font-medium",
+                  isDark ? "text-white/70" : "text-manabie-muted"
+                )}
+              >
+                Email: schoolprograms@manabie.com
+              </p>
             </div>
           </div>
 
@@ -288,7 +344,7 @@ export function SiteFooter() {
                 : "border-slate-200 text-manabie-muted"
             )}
           >
-            <p>© 2026 Manabie Edu Game Hub · Made with 💙 by Manabie AI Lab</p>
+            <p>© 2026 Manabie Edu Game Hub · Manabie Vietnam</p>
 
             {/* Center Festive Icon Row */}
             <div className="flex items-center gap-3 text-lg sm:text-xl select-none">
@@ -309,15 +365,17 @@ export function SiteFooter() {
               ))}
             </div>
 
-            <div className="flex items-center gap-4">
-              <Link href="/submit" className="hover:underline">
-                Đóng góp
-              </Link>
-              <Link href="/admin" className="inline-flex items-center gap-1 hover:underline">
-                <Lock className="h-3.5 w-3.5" />
-                Quản trị
-              </Link>
-            </div>
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold",
+                isDark
+                  ? "bg-white/15 text-white border border-white/20"
+                  : "bg-manabie-blue-soft text-manabie-blue"
+              )}
+            >
+              <UserCheck className="h-3.5 w-3.5" />
+              Author: Hoàng Tuấn
+            </span>
           </div>
         </div>
 

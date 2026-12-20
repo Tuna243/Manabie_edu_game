@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Camera,
   ExternalLink,
-  Github,
   Info,
   Maximize2,
   Minimize2,
@@ -185,23 +184,17 @@ export function GamePlayerModal({ game, onClose }: GamePlayerModalProps) {
               </div>
               <h3 className="text-2xl font-extrabold">{game.title}</h3>
               <p className="mt-2 max-w-xl text-sm text-slate-300 leading-relaxed">
-                Trò chơi này chưa được gắn URL triển khai trực tuyến (Live URL). Quản trị viên có thể
-                deploy dự án lên Vercel/Netlify và dán URL trong trang Quản lý để nhúng trực tiếp tại đây.
+                Trò chơi này đang được hoàn thiện phiên bản trực tuyến. Vui lòng xem hướng dẫn sư
+                phạm chi tiết hoặc quay lại trải nghiệm sau!
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                {game.github_url && (
-                  <a
-                    href={game.github_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="manabie-btn-primary"
-                  >
-                    <Github className="h-4 w-4" />
-                    Mở mã nguồn GitHub
-                  </a>
-                )}
-                <Link href="/admin/games" onClick={onClose} className="manabie-btn-orange">
-                  Cập nhật Live URL
+                <Link
+                  href={`/games/${game.slug}`}
+                  onClick={onClose}
+                  className="manabie-btn-primary"
+                >
+                  <Info className="h-4 w-4" />
+                  Xem chi tiết trò chơi
                 </Link>
               </div>
             </div>

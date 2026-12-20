@@ -2,29 +2,24 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Camera,
-  Database,
   ExternalLink,
-  Gamepad2,
-  Github,
-  Play,
   RotateCcw,
   Search,
   Sparkles,
   UploadCloud,
-  Wand2,
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { GameCard } from "@/components/games/GameCard";
+import { FeaturedCarousel } from "@/components/games/FeaturedCarousel";
 import { GamePlayerModal } from "@/components/games/GamePlayerModal";
 import { SeasonalBanner } from "@/components/theme/SeasonalBanner";
 import { useHubTheme } from "@/contexts/ThemeContext";
-import { fetchGames, recordGamePlay, DataSourceMode } from "@/lib/games-repository";
+import { fetchGames, recordGamePlay } from "@/lib/games-repository";
 import { EduGame, GameCategory } from "@/types/game";
-import { cn, formatNumber } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 type FilterOption = "all" | GameCategory;
 
@@ -40,7 +35,6 @@ export default function HomePage() {
   const { config } = useHubTheme();
   const [games, setGames] = useState<EduGame[]>([]);
   const [loading, setLoading] = useState(true);
-  const [source, setSource] = useState<DataSourceMode>("fallback");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>("all");
   const [onlyLive, setOnlyLive] = useState(false);
@@ -55,7 +49,6 @@ export default function HomePage() {
       const res = await fetchGames({ includeDrafts: false });
       if (!cancelled) {
         setGames(res.games);
-        setSource(res.source);
         setLoading(false);
       }
     }
@@ -67,22 +60,16 @@ export default function HomePage() {
 
   const handlePlay = (game: EduGame) => {
     setPlayingGame(game);
-    // optimistic play count increment
     setGames((prev) =>
       prev.map((g) => (g.id === game.id ? { ...g, play_count: (g.play_count || 0) + 1 } : g))
     );
     recordGamePlay(game, "hub").catch(() => {});
   };
 
-  const stats = useMemo(() => {
-    const arCount = games.filter((g) => g.game_type === "ar").length;
-    const liveCount = games.filter((g) => Boolean(g.play_url)).length;
-    const totalPlays = games.reduce((sum, g) => sum + (g.play_count || 0), 0);
-    return { total: games.length, arCount, liveCount, totalPlays };
-  }, [games]);
-
-  const featuredGame = useMemo(() => {
-    return games.find((g) => g.is_featured && g.play_url) || games[0] || null;
+  const carouselGames = useMemo(() => {
+    const featured = games.filter((g) => g.is_featured);
+    if (featured.length > 0) return featured;
+    return games.slice(0, 4);
   }, [games]);
 
   const filteredGames = useMemo(() => {
@@ -127,158 +114,17 @@ export default function HomePage() {
         {/* ── Seasonal Festival Banner ──────────────────────────────────────── */}
         <SeasonalBanner />
 
-        {/* ── Hero Banner ───────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden border-b border-slate-200/60 bg-grid-subtle">
-          <div className="container mx-auto py-10 md:py-14">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              {/* Left Copy */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="lg:col-span-7 space-y-5"
-              >
-                <div className="inline-flex items-center gap-2 rounded-full border border-manabie-blue-light/50 bg-white/90 px-4 py-1.5 text-xs font-extrabold text-manabie-blue shadow-sm">
-                  <span className="h-2 w-2 rounded-full bg-manabie-mint animate-pulse" />
-                  Hệ sinh thái Manabie AI Lab · AR &amp; Tương tác lớp học
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-manabie-ink leading-[1.12]">
-                  Kho Trò Chơi Giáo Dục{" "}
-                  <span className="bg-gradient-to-r from-manabie-blue via-indigo-500 to-manabie-mint bg-clip-text text-transparent">
-                    Manabie Edu Game
-                  </span>
-                </h1>
-
-                <p className="max-w-2xl text-base sm:text-lg font-medium text-manabie-muted leading-relaxed">
-                  Tập hợp trọn bộ các trò chơi tương tác &amp; thực tế ảo tăng cường (AR) thiết kế
-                  riêng cho lớp học, hội thảo và tập huấn AI. Hỗ trợ trình chiếu trực tiếp, tải lên
-                  và quản lý sản phẩm mới tập trung.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <a href="#catalog" className="manabie-btn-primary">
-                    <Gamepad2 className="h-4 w-4" />
-                    Khám phá kho game
-                  </a>
-                  <Link href="/submit" className="manabie-btn-orange">
-                    <UploadCloud className="h-4 w-4" />
-                    Đóng góp / Upload game
-                  </Link>
-                  <Link
-                    href="/admin"
-                    className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-manabie-ink shadow-sm transition hover:border-manabie-blue hover:text-manabie-blue"
-                  >
-                    <Wand2 className="h-4 w-4" />
-                    Quản trị kho
-                  </Link>
-                </div>
-
-                {/* KPI Mini Row */}
-                <div className="grid grid-cols-3 gap-3 max-w-lg pt-3">
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm">
-                    <p className="text-2xl font-extrabold text-manabie-blue">{stats.total}</p>
-                    <p className="text-[11px] font-bold text-manabie-muted">Sản phẩm giáo dục</p>
-                  </div>
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm">
-                    <p className="text-2xl font-extrabold text-manabie-mint-dark">
-                      {stats.arCount}
-                    </p>
-                    <p className="text-[11px] font-bold text-manabie-muted">Trò chơi AR Camera</p>
-                  </div>
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm">
-                    <p className="text-2xl font-extrabold text-manabie-orange-dark">
-                      {formatNumber(stats.totalPlays)}
-                    </p>
-                    <p className="text-[11px] font-bold text-manabie-muted">Lượt tương tác</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Right Spotlight Card */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, delay: 0.1 }}
-                className="lg:col-span-5 relative"
-              >
-                <div className="relative rounded-3xl border border-white bg-white/90 p-3 shadow-card">
-                  {featuredGame ? (
-                    <div className="overflow-hidden rounded-2xl">
-                      <div className="relative aspect-video overflow-hidden bg-manabie-blue-soft">
-                        <img
-                          src={featuredGame.thumbnail_url || "/thumbnails/keo-co-ai.jpg"}
-                          alt={featuredGame.title}
-                          className="h-full w-full object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/10 to-transparent" />
-                        <div className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-manabie-orange px-3 py-1 text-[11px] font-extrabold text-white shadow">
-                          <Sparkles className="h-3 w-3" />
-                          Tiêu điểm
-                        </div>
-                        <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2 text-white">
-                          <div className="min-w-0">
-                            <p className="text-base font-extrabold truncate">
-                              {featuredGame.title}
-                            </p>
-                            <p className="text-xs text-white/85 line-clamp-1">
-                              {featuredGame.subtitle}
-                            </p>
-                          </div>
-                          <button
-                            onClick={() => handlePlay(featuredGame)}
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-manabie-mint px-3.5 py-2 text-xs font-extrabold text-white shadow hover:brightness-110 transition"
-                          >
-                            <Play className="h-3.5 w-3.5 fill-current" />
-                            Chơi
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  ) : null}
-
-                  <div className="mt-3 flex items-center justify-between gap-3 px-1 pb-1">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        src="/mascot/mana-action.png"
-                        alt="Mana Mascot"
-                        className="h-11 w-11 rounded-2xl bg-manabie-blue-soft object-contain p-1"
-                      />
-                      <div>
-                        <p className="text-xs font-extrabold text-manabie-ink">
-                          Sẵn sàng trình chiếu lớp học
-                        </p>
-                        <p className="text-[11px] font-medium text-manabie-muted">
-                          {stats.liveCount} / {stats.total} game đang hoạt động trực tuyến
-                        </p>
-                      </div>
-                    </div>
-
-                    <span
-                      className={cn(
-                        "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold border",
-                        source === "supabase"
-                          ? "bg-manabie-mint-soft text-manabie-mint-dark border-manabie-mint/30"
-                          : "bg-manabie-blue-soft text-manabie-blue border-manabie-blue-light/40"
-                      )}
-                      title={
-                        source === "supabase"
-                          ? "Đang đồng bộ trực tiếp với Supabase"
-                          : "Đang dùng dữ liệu kho Manabie tích hợp (chạy supabase/schema.sql để bật đồng bộ DB)"
-                      }
-                    >
-                      <Database className="h-3 w-3" />
-                      {source === "supabase" ? "Supabase Live" : "Ready"}
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        {/* ── Featured Games Carousel ───────────────────────────────────────── */}
+        {loading ? (
+          <section className="container mx-auto pt-6 pb-2 sm:pt-8">
+            <div className="aspect-[16/10] sm:aspect-[21/9] w-full rounded-[2rem] bg-white/75 animate-pulse border border-slate-200" />
+          </section>
+        ) : (
+          <FeaturedCarousel games={carouselGames} onPlay={handlePlay} />
+        )}
 
         {/* ── Catalog Section ───────────────────────────────────────────────── */}
-        <section id="catalog" className="container mx-auto py-10 md:py-12 space-y-6">
+        <section id="catalog" className="container mx-auto py-8 md:py-10 space-y-6">
           {/* Header + Filter Controls */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
@@ -474,15 +320,6 @@ export default function HomePage() {
                     <ExternalLink className="h-4 w-4" />
                     Vào {config.virtual_gallery_label || "Triển lãm số AI"}
                   </a>
-                  <a
-                    href="https://github.com/hoang-tuannguyen-manabie/Virtual-gallery"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-manabie-ink shadow-sm transition hover:border-manabie-blue hover:text-manabie-blue"
-                  >
-                    <Github className="h-4 w-4" />
-                    Mã nguồn GitHub
-                  </a>
                 </div>
               </div>
             </div>
@@ -506,25 +343,16 @@ export default function HomePage() {
                     Bạn có trò chơi giáo dục mới?
                   </h3>
                   <p className="mt-1.5 max-w-xl text-sm text-white/85">
-                    Gửi đường dẫn trò chơi AR/Web hoặc tải lên gói sản phẩm mới để quản trị viên
-                    xét duyệt và xuất bản lên kho chung Manabie.
+                    Gửi đường dẫn trò chơi AR/Web hoặc đóng góp sản phẩm mới để cùng lan tỏa lên
+                    kho trò chơi Manabie.
                   </p>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <Link
-                  href="/submit"
-                  className="manabie-btn-orange whitespace-nowrap"
-                >
+                <Link href="/submit" className="manabie-btn-orange whitespace-nowrap">
                   <UploadCloud className="h-4 w-4" />
                   Gửi game ngay
-                </Link>
-                <Link
-                  href="/admin/upload"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-manabie-blue shadow hover:bg-slate-50 transition whitespace-nowrap"
-                >
-                  Admin Upload
                 </Link>
               </div>
             </div>
