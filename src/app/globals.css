@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 57% 97%;
+    --foreground: 221 34% 22%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 34% 22%;
+    --primary: 227 63% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 151 60% 52%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 226 48% 95%;
+    --muted-foreground: 221 16% 49%;
+    --accent: 28 100% 63%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 32% 90%;
+    --input: 225 32% 88%;
+    --ring: 227 63% 52%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-manabie-paper text-manabie-ink antialiased;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(57, 90, 210, 0.08), transparent 38%),
+      radial-gradient(circle at 88% 8%, rgba(58, 206, 133, 0.09), transparent 34%),
+      radial-gradient(circle at 80% 90%, rgba(255, 155, 66, 0.07), transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .manabie-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-manabie-blue px-5 py-3 text-sm font-bold text-white shadow-btn-blue transition-all duration-150 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .manabie-btn-orange {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-manabie-orange px-5 py-3 text-sm font-bold text-white shadow-btn-orange transition-all duration-150 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .manabie-btn-mint {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-manabie-mint px-5 py-3 text-sm font-bold text-white shadow-btn-mint transition-all duration-150 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .manabie-card {
+    @apply rounded-3xl border border-slate-200/80 bg-white/95 shadow-card backdrop-blur-sm;
+  }
+
+  .manabie-input {
+    @apply h-11 w-full rounded-2xl border border-slate-200 bg-white px-4 text-sm font-medium text-manabie-ink placeholder:text-slate-400 transition-all focus:border-manabie-blue focus:outline-none focus:ring-4 focus:ring-manabie-blue/10;
+  }
+
+  .manabie-textarea {
+    @apply w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-manabie-ink placeholder:text-slate-400 transition-all focus:border-manabie-blue focus:outline-none focus:ring-4 focus:ring-manabie-blue/10;
+  }
+}
+
+.bg-grid-subtle {
+  background-image:
+    linear-gradient(rgba(57, 90, 210, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 90, 210, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
