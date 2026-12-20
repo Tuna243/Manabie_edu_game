@@ -47,8 +47,13 @@ export function SiteHeader() {
               <span className="text-base font-extrabold tracking-tight text-manabie-ink">
                 Manabie
               </span>
-              <span className="rounded-lg bg-manabie-mint/15 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-manabie-mint-dark">
-                Edu Hub
+              <span
+                className="rounded-lg px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-sm"
+                style={{
+                  backgroundColor: theme.id === "default" ? "#3ACE85" : theme.primaryColor,
+                }}
+              >
+                {theme.id === "default" ? "Edu Hub" : theme.footerBadgeLabel}
               </span>
             </div>
             <p className="text-[11px] font-medium text-manabie-muted hidden sm:block">
