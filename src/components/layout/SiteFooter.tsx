@@ -21,6 +21,14 @@ export function SiteFooter() {
           <Link href="/" className="hover:text-manabie-blue transition-colors">
             Kho sản phẩm AR
           </Link>
+          <a
+            href="https://virtual-gallery-five.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-manabie-mint-dark transition-colors"
+          >
+            Triển lãm số AI 3D
+          </a>
           <Link href="/submit" className="hover:text-manabie-blue transition-colors">
             Đóng góp trò chơi
           </Link>

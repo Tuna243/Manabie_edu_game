@@ -6,7 +6,9 @@ import { motion } from "framer-motion";
 import {
   Camera,
   Database,
+  ExternalLink,
   Gamepad2,
+  Github,
   Play,
   RotateCcw,
   Search,
@@ -19,6 +21,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { GameCard } from "@/components/games/GameCard";
 import { GamePlayerModal } from "@/components/games/GamePlayerModal";
 import { SeasonalBanner } from "@/components/theme/SeasonalBanner";
+import { useHubTheme } from "@/contexts/ThemeContext";
 import { fetchGames, recordGamePlay, DataSourceMode } from "@/lib/games-repository";
 import { EduGame, GameCategory } from "@/types/game";
 import { cn, formatNumber } from "@/lib/utils";
@@ -34,6 +37,7 @@ const FILTER_TABS: { value: FilterOption; label: string }[] = [
 ];
 
 export default function HomePage() {
+  const { config } = useHubTheme();
   const [games, setGames] = useState<EduGame[]>([]);
   const [loading, setLoading] = useState(true);
   const [source, setSource] = useState<DataSourceMode>("fallback");
@@ -428,6 +432,61 @@ export default function HomePage() {
               ))}
             </div>
           )}
+
+          {/* Virtual Gallery 3D AI Exhibition Spotlight */}
+          <div className="mt-12 manabie-card overflow-hidden border-manabie-mint/40">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-5 relative aspect-video lg:aspect-auto lg:h-full min-h-[220px] bg-gradient-to-br from-manabie-blue-soft via-white to-manabie-mint-soft overflow-hidden">
+                <img
+                  src="/thumbnails/virtual-gallery-3d.jpg"
+                  alt="Triển lãm số AI 3D — Manabie Virtual Gallery"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-extrabold text-manabie-mint-dark shadow-sm">
+                  <span className="h-2 w-2 rounded-full bg-manabie-mint animate-pulse" />
+                  Không gian 3D Trực tuyến
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-manabie-blue-soft px-3 py-1 text-xs font-extrabold text-manabie-blue">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Xưởng tranh AI &amp; Virtual Gallery 3D
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-manabie-ink">
+                  Triển lãm số AI — Virtual Gallery 3D
+                </h3>
+
+                <p className="text-sm sm:text-base font-medium text-manabie-muted leading-relaxed">
+                  Bước vào phòng triển lãm 3D tương tác (Three.js) theo chuẩn Manabie để trưng bày
+                  tranh vẽ kỹ thuật số, sản phẩm AI, trang web học sinh (Link, HTML, ZIP) và tham
+                  quan cùng cả lớp theo nhiều chủ đề mùa lễ hội.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={config.virtual_gallery_url || "https://virtual-gallery-five.vercel.app/"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="manabie-btn-mint"
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    Vào {config.virtual_gallery_label || "Triển lãm số AI"}
+                  </a>
+                  <a
+                    href="https://github.com/hoang-tuannguyen-manabie/Virtual-gallery"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-manabie-ink shadow-sm transition hover:border-manabie-blue hover:text-manabie-blue"
+                  >
+                    <Github className="h-4 w-4" />
+                    Mã nguồn GitHub
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {/* Bottom Upload Callout */}
           <div className="mt-12 overflow-hidden rounded-3xl border border-manabie-blue-light/40 bg-gradient-to-r from-manabie-blue via-indigo-600 to-manabie-blue p-6 sm:p-10 text-white shadow-card">

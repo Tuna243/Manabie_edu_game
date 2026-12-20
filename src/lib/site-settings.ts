@@ -21,7 +21,7 @@ export const DEFAULT_HUB_CONFIG: HubConfig = {
   auto_detect_season: false,
   effects_enabled: true,
   custom_greeting: "",
-  virtual_gallery_url: "",
+  virtual_gallery_url: "https://virtual-gallery-five.vercel.app/",
   virtual_gallery_label: "Triển lãm số AI",
 };
 
